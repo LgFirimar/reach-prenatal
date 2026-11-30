@@ -7,6 +7,7 @@
 // Production builds never show an unconfirmed value: they show "Ask clinic staff".
 import { visit } from 'unist-util-visit';
 import { buildMode, siteData, dataEntry, uiStrings } from './site.mjs';
+import { iconHast, ICONS } from './icons.mjs';
 
 function langFromFile(file) {
   const m = String(file?.path ?? file?.history?.[0] ?? '').match(/content[\\/]pages[\\/]([^\\/]+)[\\/]/);
@@ -54,6 +55,14 @@ export default function remarkReach() {
         return;
       }
       const label = (node.children ?? []).map((c) => c.value ?? '').join('');
+      if (node.name === 'icon' && node.type === 'textDirective') {
+        // :icon[phone] → REACH-style icon (decorative)
+        const svg = iconHast(label.trim());
+        if (!svg) file.fail(`Unknown icon ":icon[${label}]". Known: ${Object.keys(ICONS).join(', ')}`, node);
+        node.data = { ...(node.data ?? {}), hName: 'span', hProperties: { className: ['icon-wrap'] }, hChildren: [svg] };
+        node.children = [];
+        return;
+      }
       if (node.name === 'todo') {
         renderTodo(node, label, { preview, ui });
       } else if (node.name === 'data') {

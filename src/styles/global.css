@@ -8,11 +8,12 @@
   --mint-light: #e8f7f1;
   --blue-light: #f3f9fd;  /* soft panels */
   --blue-soft: #dcebf6;
+  --sky: #b9d9ef;         /* light-blue fill (icons, site shapes) */
   --red: #b3261e;         /* emergency only */
   --red-light: #fdecea;
   --orange: #8a4b00;
   --orange-light: #fff3e0;
-  --green: #1e6b54;
+  --green: #23705a;       /* deeper mint, for "done/free" (4.5:1 on white) */
   --green-light: var(--mint-light);
   --ink: var(--navy);
   --muted: #45566a;
@@ -51,7 +52,7 @@ a { color: var(--blue); }
 .skip:focus { inset-inline-start: 8px; inset-block-start: 8px; background: #fff; padding: 8px; z-index: 10; }
 
 .preview-banner {
-  background: #5b2a86; color: #fff; text-align: center; font-size: 0.9rem; padding: 6px 16px;
+  background: var(--blue-deep); color: #fff; text-align: center; font-size: 0.9rem; padding: 6px 16px;
 }
 
 .top {
@@ -90,6 +91,12 @@ h2 { font-size: 1.3rem; margin-block: 24px 8px; }
   border-block-end: 4px solid var(--mint);
 }
 .tile-icon { font-size: 1.8rem; }
+
+/* REACH icons (src/lib/icons.mjs) */
+.icon { display: inline-block; flex: none; vertical-align: middle; }
+.icon-wrap { display: inline-flex; vertical-align: middle; margin-inline-end: 6px; }
+.icon-wrap .icon { inline-size: 1.6em; block-size: 1.6em; }
+h2 .icon-wrap .icon { inline-size: 1.5em; block-size: 1.5em; }
 .note { color: var(--muted); }
 
 /* Content */
@@ -105,7 +112,7 @@ h2 { font-size: 1.3rem; margin-block: 24px 8px; }
 .banner { padding: 12px 16px; border-radius: var(--card-radius); }
 .banner-info { background: var(--blue-light); }
 .banner-warn { background: var(--orange-light); }
-.banner-draft { background: #efe4f7; border: 2px dashed #5b2a86; }
+.banner-draft { background: var(--blue-light); border: 2px dashed var(--blue); }
 
 /* TODO-VERIFY (preview only) and "Ask clinic staff" (production) */
 mark.todo { background: #fff2a8; padding-inline: 4px; border-radius: 4px; }
@@ -246,8 +253,8 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
 .prose .task-list-item { margin-block: 8px; }
 .prose .task-list-item label { display: flex; gap: 12px; align-items: flex-start; min-block-size: var(--tap); padding: 10px 14px;
   border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; }
-.prose .task-list-item input { inline-size: 24px; block-size: 24px; flex: none; margin: 2px 0 0; accent-color: var(--green); }
-.prose .task-list-item label:has(input:checked) { background: var(--mint-light); border-color: var(--green); }
+.prose .task-list-item input { inline-size: 24px; block-size: 24px; flex: none; margin: 2px 0 0; accent-color: var(--blue); }
+.prose .task-list-item label:has(input:checked) { background: var(--mint-light); border-color: var(--mint); }
 .check-count { font-weight: 700; color: var(--green); }
 
 /* Call-to-action card (e.g. "Fill your form") */
@@ -273,7 +280,7 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
   box-shadow: 0 2px 0 var(--blue-deep);
 }
 .form-cta strong { font-size: 1.2rem; }
-.form-cta-icon { font-size: 2rem; flex: none; }
+.form-cta-icon { flex: none; display: grid; place-items: center; inline-size: 64px; block-size: 64px; border-radius: 50%; background: #fff; }
 .form-cta-go { display: inline-block; margin-inline-start: auto; font-size: 2rem; flex: none; }
 [dir="rtl"] .form-cta-go { transform: scaleX(-1); }
 
@@ -285,7 +292,7 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
 }
 .squares li { display: flex; }
 .square strong { color: var(--blue); font-size: 1.2rem; line-height: 1.25; }
-.square-icon { font-size: 2.2rem; }
+.square-icon { line-height: 0; }
 .square-hint { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
 @media (max-width: 340px) { .squares { grid-template-columns: 1fr; } }
 
@@ -315,6 +322,8 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
 }
 .flow > ol > li a { font-weight: 700; }
 /* Step title on its own line; the "read more" link on its own line. */
-.flow > ol > li > p > strong:first-child { display: block; color: var(--blue); font-size: 1.1rem; margin-block-end: 2px; }
+.flow > ol > li > p > strong:first-of-type { color: var(--blue); font-size: 1.1rem; }
+.flow > ol > li > p > strong:first-of-type::after { content: ""; display: block; margin-block-end: 2px; }
+.flow .icon-wrap .icon { inline-size: 34px; block-size: 34px; }
 .flow > ol > li > p > a:last-child { display: table; margin-block-start: 6px; }
 .flow > ol > li:last-child { background: var(--mint-light); border-color: var(--mint); }

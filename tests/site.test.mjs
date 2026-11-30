@@ -94,3 +94,12 @@ test('email data renders as mailto', async () => {
   const html = await md(':data[clinic.email]', 'production');
   assert.ok(html.includes('href="mailto:info@reachmidwives.ca"'));
 });
+
+test(':icon[name] renders a decorative REACH icon', async () => {
+  const html = await md('## :icon[phone] Book', 'production');
+  assert.match(html, /<span class="icon-wrap"><svg[^>]*aria-hidden="true"/);
+  assert.match(html, /stroke="#386d9c"/);
+});
+test(':icon with an unknown name stops the build', async () => {
+  await assert.rejects(md(':icon[nope]', 'production'), /Unknown icon/);
+});
