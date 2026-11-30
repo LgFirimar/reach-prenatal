@@ -7,6 +7,7 @@
     "dev:preview": "REACH_MODE=preview astro dev",
     "build": "astro build",
     "build:preview": "REACH_MODE=preview astro build",
+    "build:preview-site": "REACH_MODE=preview SITE_BASE=/reach-prenatal/preview/ OUT_DIR=dist/preview astro build",
     "check:content": "node scripts/check-content.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "test": "node --test tests/*.test.mjs",

@@ -1,5 +1,7 @@
 # REACH Prenatal — patient app
 
+Public: https://lgfirimar.github.io/reach-prenatal/ · Preview (drafts, noindex, NOT private): `/reach-prenatal/preview/`, built by `build:preview-site` in the deploy.
+
 Static, offline, multilingual PWA for REACH clinic patients (no OHIP). Plan: `PLAN.md`. Editing guide: `CONTRIBUTING-CONTENT.md`.
 
 ## Stack

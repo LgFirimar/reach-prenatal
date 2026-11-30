@@ -15,6 +15,8 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   output: 'static',
+  // The deploy also builds the preview site into dist/preview (see build:preview-site).
+  outDir: process.env.OUT_DIR ?? './dist',
   // Separate caches: rendered Markdown differs between preview and production (TODO-VERIFY values).
   cacheDir: isPreview() ? './node_modules/.astro-preview' : './node_modules/.astro',
   build: { inlineStylesheets: 'auto' },
