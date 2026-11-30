@@ -1,28 +1,37 @@
 ---
-title: "The REACH clinic: where and when"
+title: "Clinic: where and when"
 order: 1
-version: 1
+version: 2
 clinical: false
 needs_clinical_review: false
+more_url: https://www.reachmidwives.ca/services
 ---
 
-## Where
+:::box{tone="blue"}
+## 📞 Book an appointment
 
+- **No referral needed.**
+- Call :data[clinic.phone] and ask for an appointment **with a midwife**.
+- For people who live in Toronto. Free for eligible clients.
+:::
+
+## 📍 Where
+
+- **:data[clinic.address]**
 - :data[clinic.name]
-- Address: :data[clinic.address]
+- :data[clinic.map_url]{text="Directions (map)"}
 - By TTC: :data[clinic.ttc]
 
-## When
+## 🕒 When
 
-- Clinic days: :data[clinic.days_hours]
-- How to book: :data[clinic.booking]
-- Phone: :data[clinic.phone]
+- Clinic days and hours: :data[clinic.days_hours]
 
-## Interpreters
+## ✉️ Questions
 
-:data[clinic.interpreter]
+- Email: :data[clinic.email]
 
-## What the clinic does not do
+## ⚠️ Good to know
 
-- **The clinic is not for emergencies.** In an emergency, call :data[emergency.911].
-- Babies are not born at the clinic.
+- **Not for emergencies.** Call :data[emergency.911].
+- Babies are **not** born at the clinic. We help you find a midwife or doctor for the birth.
+- Interpreters: :data[clinic.interpreter]

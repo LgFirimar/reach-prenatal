@@ -1,7 +1,7 @@
 ---
 title: "Step 3: Connecting you to a midwife practice"
 order: 4
-version: 1
+version: 2
 clinical: false
 needs_clinical_review: true
 sources: [aom]
@@ -16,7 +16,7 @@ sources: [aom]
 
 ## What happens
 
-- REACH sends the referral. You do not need to apply yourself.
+- REACH sends the referral to a midwife or doctor in the community. You do not need to apply yourself.
 - The midwife practice will call or email you. The number may be one you don't know. :todo[Confirm how practices contact patients]
 - **If another clinic calls you, take the appointment.**
 - Once a practice takes you, you don't need to come back to REACH.

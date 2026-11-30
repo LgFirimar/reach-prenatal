@@ -5,12 +5,19 @@ Tick an item and note who confirmed it and when, e.g. `- [x] Clinic hours: Tue/T
 Later, CI will add items it finds in content files automatically.
 
 **Clinic (H, A1)**
-- [ ] Address, entrance and floor; nearest TTC routes and stops
-- [ ] Clinic days and hours; how to book (Monday-morning phone calls?); phone number; walk-ins?
+
+_Eligibility (reachmidwives.ca): must live in Toronto; free for eligible clients. Details: accessalliance.ca Non-Insured Clinic page._
+
+- [x] Address and floor: 761 Jane Street, 2nd floor (Access Point on Jane), from reachmidwives.ca, 2026-11-30
+- [ ] Nearest TTC routes and stops; entrance
+- [x] How to book: no referral; call 416-760-8677 and ask for a midwife (reachmidwives.ca, 2026-11-30)
+- [ ] Clinic days and hours; is it still Monday-morning calls? walk-ins?
 - [ ] Interpreter availability (phone interpretation; languages; does the patient need to ask ahead?)
-- [ ] What the clinic does and doesn't do (no deliveries; which procedures, if any; rubella/other vaccines given in clinic?)
+- [x] Does: routine pregnancy care, early pregnancy loss management, care for uninsured newborns; does NOT deliver babies (reachmidwives.ca, 2026-11-30)
+- [ ] Which in-clinic procedures; rubella/other vaccines given in clinic?
 - [ ] Other Access Alliance services and locations (e.g. NP at another site), and eligibility
-- [ ] Permission to use the Access Alliance / REACH name and logo; preferred app name
+- [x] Use REACH Midwives branding and design (requested by the clinic team, 2026-11-30)
+- [ ] Access Alliance OK with being named in the app?
 
 **Process (A)**
 - [ ] Typical time from first call → first visit; from referral → midwife practice acceptance

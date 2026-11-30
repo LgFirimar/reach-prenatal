@@ -26,6 +26,9 @@ const fmt = (date) => date.toISOString().slice(0, 10);
     <h1>{d.title}</h1>
     <Content />
   </article>
+  {d.more_url && (
+    <a class="more-link" href={d.more_url} rel="noopener">{ui.more_on_site_short} <span aria-hidden="true">›</span></a>
+  )}
   <aside class="meta">
     {d.clinical && (
       <p>

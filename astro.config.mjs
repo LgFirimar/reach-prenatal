@@ -27,10 +27,10 @@ export default defineConfig({
       base,
       scope: base,
       manifest: {
-        name: 'REACH Pregnancy',
+        name: 'REACH Midwives',
         short_name: 'REACH',
-        description: 'Pregnancy care information for REACH clinic patients',
-        theme_color: '#1d4e89',
+        description: 'Practical pregnancy care information for REACH Midwives clients',
+        theme_color: '#386d9c',
         background_color: '#ffffff',
         display: 'standalone',
         start_url: base,
@@ -43,7 +43,7 @@ export default defineConfig({
       generateSW: {
         // MPA: every page is its own HTML file, all precached for offline use.
         // When more languages go live, switch other languages to runtime caching (PLAN.md §1).
-        globPatterns: ['**/*.{html,css,js,svg,ico}'],
+        globPatterns: ['**/*.{html,css,js,svg,ico,woff2}', 'logo-*.png'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
       },

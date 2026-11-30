@@ -1,26 +1,28 @@
 ---
-title: "Step 1: Getting your first appointment"
+title: "Step 1: Get your first appointment"
 order: 2
-version: 1
+version: 2
 clinical: false
 needs_clinical_review: true
+more_url: https://www.reachmidwives.ca/services
 ---
 
-## How to get an appointment
+## Book
 
-- :data[clinic.booking]
-- Phone: :data[clinic.phone]
+- **No referral needed.**
+- Call :data[clinic.phone]. Ask for an appointment **with a midwife**.
+- You must live in Toronto.
 - Clinic days: :data[clinic.days_hours]
 
-## What to bring
+## Bring
 
-Bring your ID, your ultrasound reports and any test results. See the full list: :todo[Link to What to bring when that page exists]
+ID, ultrasound reports, any test results. :todo[Link to What to bring when that page exists]
 
 ## Forms
 
-- You can fill in a form on this phone before your visit. It stays on your phone. You show it to the staff.
-- At the clinic, you sign some forms on paper. One is the agreement for patients without OHIP. :todo[Name and purpose of each form]
+- Before the visit: fill in your form on this phone. It stays on your phone. You show it to staff.
+- At the clinic: you sign some forms on paper, for example the agreement for patients without OHIP. :todo[Name and purpose of each form]
 
 ## Cost
 
-The visit is free. :todo[Confirm]
+**Free** for eligible clients.

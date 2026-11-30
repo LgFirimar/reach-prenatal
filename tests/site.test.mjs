@@ -85,3 +85,12 @@ test('box directive renders a coloured section', async () => {
   const html = await md(':::box{tone="red"}\nHi\n:::', 'production');
   assert.match(html, /<section class="box box-red">/);
 });
+
+test('URL data renders as a link with custom text', async () => {
+  const html = await md(':data[clinic.map_url]{text="Directions"}', 'production');
+  assert.match(html, /<a href="https:\/\/www\.google\.com\/maps[^"]*" rel="noopener">Directions<\/a>/);
+});
+test('email data renders as mailto', async () => {
+  const html = await md(':data[clinic.email]', 'production');
+  assert.ok(html.includes('href="mailto:info@reachmidwives.ca"'));
+});

@@ -140,6 +140,7 @@ try {
   } else {
     await step('No TODO-VERIFY values or drafts leak into production', async () => {
       await page.goto(`${BASE}en/clinic/`);
+      await page.screenshot({ path: `${shots}/${mode}-05-clinic.png`, fullPage: true });
       assert.equal(await page.locator('mark.todo').count(), 0);
       assert.ok((await page.locator('.ask-staff').count()) > 0);
       const r = await page.goto(`${BASE}en/path/`);

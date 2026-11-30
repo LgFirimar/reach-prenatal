@@ -1,11 +1,14 @@
 ---
 title: "Step 4: Where you will give birth"
 order: 5
-version: 1
+version: 2
 clinical: true
 needs_clinical_review: true
 sources: [aom]
+more_url: https://www.reachmidwives.ca/services
 ---
+
+**REACH does not deliver babies.** We refer you to a midwife or doctor in the community for the birth.
 
 You can give birth in a **hospital**, a **birth centre**, or at **home**.
 You and your midwife decide together. It depends on what you want and what is safe for you.
