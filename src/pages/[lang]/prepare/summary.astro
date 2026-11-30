@@ -1,0 +1,23 @@
+---
+// English summary for clinic staff, whatever language the patient used.
+import Base from '../../../layouts/Base.astro';
+import Summary from '../../../islands/Summary.jsx';
+import { enabledLanguages, formEnabled, intakeSchema, intakeLabels, SOURCE_LANG } from '../../../lib/site.mjs';
+
+export function getStaticPaths() {
+  if (!formEnabled()) return [];
+  return enabledLanguages().map((lang) => ({ params: { lang: lang.slug }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const schema = intakeSchema();
+const en = intakeLabels(SOURCE_LANG);
+const own = intakeLabels(lang.slug);
+const base = import.meta.env.BASE_URL;
+const scanUrl = new URL(`${base}staff/scan/`, Astro.site).href;
+---
+<Base lang={lang} title={own.summary_ui.title}>
+  <h1>{own.summary_ui.title}</h1>
+  <p class="no-print">{own.summary_ui.subtitle}</p>
+  <noscript><p class="banner banner-warn">{own.ui.no_js}</p></noscript>
+  <Summary client:load schema={schema} en={en} mode="patient" formHref={`${base}${lang.slug}/prepare/form/`} scanUrl={scanUrl} />
+</Base>

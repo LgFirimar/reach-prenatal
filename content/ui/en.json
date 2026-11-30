@@ -53,5 +53,14 @@
   "directions": "Directions",
   "share_title": "Share this app",
   "share_hint": "Scan this code with a phone camera to open the app.",
-  "tile_share": "Share this app"
+  "tile_share": "Share this app",
+  "checklist_count": "{n} of {total} ready",
+  "fill_form": "Fill in my form",
+  "tile_form": "My form before the visit",
+  "tile_summary": "Show my form to staff",
+  "keep_data": "Delete my form automatically",
+  "keep_data_hint": "Your form is deleted if you don't change it for this long.",
+  "keep_30": "After 30 days",
+  "keep_90": "After 90 days",
+  "keep_never": "Never"
 }

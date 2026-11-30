@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { enabledLanguages, uiStrings } from '../../lib/site.mjs';
+import { enabledLanguages, uiStrings, formEnabled } from '../../lib/site.mjs';
 import { publishedSlugs } from '../../lib/pages.mjs';
 
 export function getStaticPaths() {
@@ -10,12 +10,16 @@ const { lang } = Astro.props;
 const ui = uiStrings(lang.slug);
 const base = import.meta.env.BASE_URL;
 const have = await publishedSlugs(lang.slug);
+// The form and summary are Astro pages, not content pages.
+if (formEnabled()) { have.add('prepare/form'); have.add('prepare/summary'); }
 
 // Home tiles. A tile appears only when its page is published in this build.
 const tiles = [
   { slug: 'path', label: ui.tile_path, icon: '🧭' },
   { slug: 'costs', label: ui.tile_costs, icon: '💲' },
   { slug: 'prepare/checklist', label: ui.tile_checklist, icon: '🎒' },
+  { slug: 'prepare/form', label: ui.tile_form, icon: '📝' },
+  { slug: 'prepare/summary', label: ui.tile_summary, icon: '🪪' },
   { slug: 'clinic', label: ui.tile_clinic, icon: '📍' },
   { slug: 'learn', label: ui.tile_learn, icon: '📖' },
   { slug: 'about', label: ui.tile_about, icon: 'ℹ️' },

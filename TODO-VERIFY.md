@@ -54,5 +54,15 @@ _Eligibility (reachmidwives.ca): must live in Toronto; free for eligible clients
 - [ ] Which ethnic-background options the genetic-screen lab uses
 - [ ] Text of the non-OHIP agreement and the records-consent form (for plain-language explanation)
 - [ ] EMR used, and whether pasting text into it is acceptable
+- [ ] Review the MVP form questions in `content/forms/intake.en.json` (contact, pregnancy, past pregnancies, health/uterine surgery, medicines/allergies); then set `status: live`
+- [ ] "Health coverage" question (none / IFHP / private / unsure): useful, or remove?
+- [ ] Do staff have a phone at reception to scan the QR (staff decoder at `/staff/scan/`)? Privacy officer sign-off on the decoder (PLAN §7)
+
+**What to bring (D)**
+- [ ] Which ID the clinic asks for; is ID required at all?
+- [ ] Is proof of Toronto address needed, and what counts?
+- [ ] Does the patient need to ask ahead for an interpreter?
+
+**Costs page (B)**: every `:todo` in `content/pages/en/costs/index.md` (hospital fees, NIPT, vaccines, pharmacy, what to do with a bill)
 
 **Clinical content (F)**: every page gets clinical review. The items flagged in the brief: results wording, NT/genetic screen timing and logistics, GDM test fasting instructions, kick-count wording, iron dosing advice, food-safety list (Health Canada), activity (Canadian guideline), vaccines (current NACI/PHO).

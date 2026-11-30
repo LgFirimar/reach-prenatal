@@ -16,7 +16,7 @@ more_url: https://www.reachmidwives.ca/services
 
 ## Bring
 
-ID, ultrasound reports, any test results. :todo[Link to What to bring when that page exists]
+ID, ultrasound reports, any test results. See [What to bring](../../prepare/checklist/).
 
 ## Forms
 

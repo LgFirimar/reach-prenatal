@@ -89,3 +89,32 @@ export function splitId(id) {
   slug = slug.replace(/\/index$/, '');
   return { lang, slug };
 }
+
+// ---------- Pre-visit form ----------
+const FORMS = () => join(CONTENT, 'forms');
+
+export function intakeSchema() {
+  return readJson(join(FORMS(), 'intake.schema.json'));
+}
+
+/** The form is built only when it is live, or in preview builds while it is a draft. */
+export function formEnabled(mode = buildMode()) {
+  const s = intakeSchema().status;
+  return s === 'live' || (mode === 'preview' && s === 'draft');
+}
+
+/** Labels for a language, merged over English key by key (missing translations show English). */
+export function intakeLabels(slug) {
+  const en = readJson(join(FORMS(), `intake.${SOURCE_LANG}.json`));
+  const p = join(FORMS(), `intake.${slug}.json`);
+  if (slug === SOURCE_LANG || !existsSync(p)) return en;
+  const own = readJson(p);
+  const merge = (a, b) =>
+    Object.fromEntries(
+      [...new Set([...Object.keys(a), ...Object.keys(b ?? {})])].map((k) => [
+        k,
+        a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) ? merge(a[k], b?.[k]) : (b?.[k] ?? a[k]),
+      ]),
+    );
+  return merge(en, own);
+}

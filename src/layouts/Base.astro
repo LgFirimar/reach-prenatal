@@ -10,8 +10,10 @@ interface Props {
   title?: string;
   /** Hide the Help now bar (language picker page only). */
   noHelp?: boolean;
+  /** Never index (staff decoder). */
+  noindex?: boolean;
 }
-const { lang, title, noHelp = false } = Astro.props;
+const { lang, title, noHelp = false, noindex = false } = Astro.props;
 const ui = uiStrings(lang.slug);
 const base = import.meta.env.BASE_URL;
 const website = siteData().app.website.value;
@@ -24,7 +26,7 @@ const pageTitle = title ? `${title} · ${ui.site_name}` : ui.site_name;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#386d9c" />
-    <meta name="robots" content={isPreview() ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={isPreview() || noindex ? 'noindex, nofollow' : 'index, follow'} />
     <link rel="icon" href={`${base}favicon.ico`} sizes="48x48" />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon-180x180.png`} />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />

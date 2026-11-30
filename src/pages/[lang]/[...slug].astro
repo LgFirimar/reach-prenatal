@@ -2,7 +2,8 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { allRoutes } from '../../lib/pages.mjs';
-import { uiStrings, isPreview, sources } from '../../lib/site.mjs';
+import Checklist from '../../components/Checklist.astro';
+import { uiStrings, isPreview, sources, formEnabled } from '../../lib/site.mjs';
 
 export async function getStaticPaths() {
   return (await allRoutes()).map(({ lang, slug, page }) => ({ params: { lang: lang.slug, slug }, props: { lang, page, slug } }));
@@ -26,6 +27,7 @@ const fmt = (date) => date.toISOString().slice(0, 10);
     <h1>{d.title}</h1>
     <Content />
   </article>
+  {d.checklist && <Checklist lang={lang} slug={slug} formHref={formEnabled() ? `${base}${lang.slug}/prepare/form/` : null} />}
   {d.more_url && (
     <a class="more-link" href={d.more_url} rel="noopener">{ui.more_on_site_short} <span aria-hidden="true">›</span></a>
   )}

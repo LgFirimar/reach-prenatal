@@ -28,4 +28,4 @@ You and your midwife decide together. It depends on what you want and what is sa
 
 ## What is paid for
 
-See [What is free, what isn't](../../costs/). :todo[Costs page not written yet]
+See [What is free, what isn't](../../costs/).

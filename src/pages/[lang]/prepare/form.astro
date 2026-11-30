@@ -1,0 +1,20 @@
+---
+import Base from '../../../layouts/Base.astro';
+import IntakeForm from '../../../islands/IntakeForm.jsx';
+import { enabledLanguages, formEnabled, intakeSchema, intakeLabels } from '../../../lib/site.mjs';
+
+export function getStaticPaths() {
+  if (!formEnabled()) return [];
+  return enabledLanguages().map((lang) => ({ params: { lang: lang.slug }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const schema = intakeSchema();
+const labels = intakeLabels(lang.slug);
+const base = import.meta.env.BASE_URL;
+---
+<Base lang={lang} title={labels.ui.title}>
+  <h1>{labels.ui.title}</h1>
+  <p>{labels.ui.intro}</p>
+  <noscript><p class="banner banner-warn">{labels.ui.no_js}</p></noscript>
+  <IntakeForm client:load schema={schema} labels={labels} lang={lang.code} summaryHref={`${base}${lang.slug}/prepare/summary/`} />
+</Base>
