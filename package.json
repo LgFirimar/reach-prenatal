@@ -11,7 +11,8 @@
     "check:budget": "node scripts/check-budget.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs production",
-    "test:e2e:preview": "node tests/e2e/smoke.mjs preview"
+    "test:e2e:preview": "node tests/e2e/smoke.mjs preview",
+    "make:qr": "node scripts/make-qr.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -26,6 +27,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "qrcode": "^1.5.4",
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",

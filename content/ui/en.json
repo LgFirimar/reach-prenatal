@@ -50,5 +50,8 @@
   "more_on_site": "More information: reachmidwives.ca",
   "more_on_site_short": "Read more on reachmidwives.ca",
   "call_clinic": "Call to book",
-  "directions": "Directions"
+  "directions": "Directions",
+  "share_title": "Share this app",
+  "share_hint": "Scan this code with a phone camera to open the app.",
+  "tile_share": "Share this app"
 }

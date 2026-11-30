@@ -150,6 +150,12 @@ try {
     });
   }
 
+  await step('Share page shows a QR code that opens the app', async () => {
+    await page.goto(`${BASE}en/share/`);
+    assert.ok(await page.locator('.share-qr svg').isVisible());
+    await page.screenshot({ path: `${shots}/${mode}-07-share.png` });
+  });
+
   await step('works offline after first visit', async () => {
     await page.goto(`${BASE}en/`);
     await page.evaluate(async () => {
