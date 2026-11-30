@@ -151,6 +151,18 @@ try {
   }
 
   if (mode === 'preview') {
+    await step('Home: form button on top, two squares, About in the footer', async () => {
+      await page.goto(`${BASE}en/`);
+      assert.ok(await page.locator('a.form-cta').isVisible());
+      assert.equal(await page.locator('.squares .square').count(), 2);
+      assert.ok(await page.getByRole('link', { name: /What to expect on your visit/ }).isVisible());
+      assert.ok(await page.getByRole('link', { name: /How to reach us/ }).isVisible());
+      assert.ok(await page.locator('.foot').getByRole('link', { name: 'About this app' }).isVisible());
+      await page.goto(`${BASE}en/path/`);
+      assert.ok((await page.locator('.flow > ol > li').count()) >= 6);
+      await page.screenshot({ path: `${shots}/${mode}-14-flow.png`, fullPage: true });
+    });
+
     await step('Checklist: ticks are saved on the phone', async () => {
       await page.goto(`${BASE}en/prepare/checklist/`);
       const boxes = page.locator('.task-list-item input[type=checkbox]');

@@ -50,7 +50,9 @@ _Eligibility (reachmidwives.ca): must live in Toronto; free for eligible clients
 - [ ] Other midwife practices / CHCs that take uninsured clients
 
 **Forms (C)**
+- [ ] **Get the clinic's own intake forms** (paper/EMR), so the guided form follows them question by question and in the same order
 - [ ] Exact fields the clinic intake needs; field order to match the EMR
+- [ ] **Can patients send the form to the clinic securely?** Ask the clinic/privacy officer: is there an approved channel (EMR patient portal, secure upload, PHIPA-compliant form service)? Until then: print, save on the phone, show the screen or the QR (PLAN §7, phase 3)
 - [ ] Which ethnic-background options the genetic-screen lab uses
 - [ ] Text of the non-OHIP agreement and the records-consent form (for plain-language explanation)
 - [ ] EMR used, and whether pasting text into it is acceptable

@@ -30,10 +30,10 @@
   "sources": "Sources",
   "disclaimer": "This app gives general information. It does not replace your midwife or doctor. It is not for emergencies: call 911. The REACH clinic is open only on clinic days.",
   "tiles_title": "What do you want to know?",
-  "tile_path": "Your path through REACH",
+  "tile_path": "What to expect on your visit",
   "tile_costs": "What is free, what isn't",
   "tile_checklist": "What to bring",
-  "tile_clinic": "Clinic: where and when",
+  "tile_clinic": "How to reach us",
   "tile_learn": "Pregnancy information",
   "tile_about": "About this app",
   "tile_my_data": "My data on this phone",
@@ -62,5 +62,11 @@
   "keep_data_hint": "Your form is deleted if you don't change it for this long.",
   "keep_30": "After 30 days",
   "keep_90": "After 90 days",
-  "keep_never": "Never"
+  "keep_never": "Never",
+  "tile_path_hint": "Step by step, from your first call to after the birth",
+  "tile_clinic_hint": "Address, phone, days and hours",
+  "form_cta": "Fill in your form before the visit",
+  "form_cta_hint": "It stays on your phone. Print it or show it to the staff.",
+  "more_title": "More",
+  "about_app": "About this app"
 }

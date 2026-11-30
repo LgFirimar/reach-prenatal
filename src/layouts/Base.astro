@@ -52,6 +52,7 @@ const pageTitle = title ? `${title} · ${ui.site_name}` : ui.site_name;
     <footer class="foot">
       <p>{ui.disclaimer}</p>
       <p><a href={website} rel="noopener">{ui.more_on_site}</a></p>
+      <p><a href={`${base}${lang.slug}/about/`}>{ui.about_app}</a></p>
     </footer>
     {!noHelp && <HelpDialog lang={lang} />}
   </body>
