@@ -1,0 +1,46 @@
+---
+// Makes Markdown task lists ("- [ ] item") tickable and remembers the ticks on this phone.
+// Ticks are keyed by the item's text, so editing the list order keeps them.
+import { uiStrings, intakeLabels } from '../lib/site.mjs';
+const { lang, slug, formHref } = Astro.props;
+const ui = uiStrings(lang.slug);
+const form = intakeLabels(lang.slug).ui;
+---
+<p class="check-count" data-check-count data-template={ui.checklist_count} aria-live="polite"></p>
+{formHref && (
+  <div class="cta">
+    <strong>{form.title}</strong>
+    <span>{form.intro}</span>
+    <a class="btn btn-primary" href={formHref}>{ui.fill_form} ›</a>
+  </div>
+)}
+<script is:inline define:vars={{ key: `cl.${slug}` }}>
+  (() => {
+    const items = [...document.querySelectorAll('.prose .task-list-item')];
+    if (!items.length) return;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(key) || '{}'); } catch {}
+    const count = document.querySelector('[data-check-count]');
+    const boxes = items.map((li) => {
+      const box = li.querySelector('input[type=checkbox]');
+      const id = li.textContent.trim().slice(0, 60);
+      // Wrap the item in a label so the whole row is the tap target.
+      const label = document.createElement('label');
+      while (li.firstChild) label.appendChild(li.firstChild);
+      li.appendChild(label);
+      box.disabled = false;
+      box.checked = !!saved[id];
+      box.addEventListener('change', () => {
+        box.checked ? (saved[id] = 1) : delete saved[id];
+        try { localStorage.setItem(key, JSON.stringify(saved)); } catch {}
+        update();
+      });
+      return box;
+    });
+    const update = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      count.textContent = count.dataset.template.replace('{n}', n).replace('{total}', boxes.length);
+    };
+    update();
+  })();
+</script>

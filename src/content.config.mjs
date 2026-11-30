@@ -28,6 +28,8 @@ const pages = defineCollection({
       last_reviewed_on: z.coerce.date().nullable().default(null),
       // Optional link to the REACH website for more detail (the app stays short).
       more_url: z.string().url().optional(),
+      // "- [ ] item" lists become tickable; ticks are saved on the phone.
+      checklist: z.boolean().default(false),
       sources: z.array(z.enum(sourceIds.length ? sourceIds : ['none'])).default([]),
       // Translations only:
       source_version: z.number().int().optional(),

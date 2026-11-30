@@ -1,0 +1,66 @@
+{
+  "_help": "Pre-visit form, language-neutral. Labels live in intake.<lang>.json. 'qr' is a short, stable key used in the QR code: never reuse or change one. Option codes are stable too. status: draft = form only in preview builds; live = also on the public site. NEVER add questions about home safety, violence or immigration status (PLAN.md §4).",
+  "version": 1,
+  "status": "draft",
+  "sections": [
+    {
+      "id": "contact",
+      "fields": [
+        { "id": "name", "qr": "n", "type": "text", "max": 60, "autocomplete": "name" },
+        { "id": "dob", "qr": "b", "type": "date", "past": true },
+        { "id": "phone", "qr": "p", "type": "text", "inputmode": "tel", "max": 20, "autocomplete": "tel" },
+        { "id": "address", "qr": "a", "type": "text", "max": 100, "autocomplete": "street-address" },
+        { "id": "interpreter", "qr": "i", "type": "yesno" },
+        { "id": "interp_lang", "qr": "il", "type": "text", "max": 30, "show_if": { "interpreter": true } },
+        { "id": "coverage", "qr": "c", "type": "choice", "options": ["none", "ifhp", "private", "unsure"], "why": true }
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "fields": [
+        { "id": "lmp", "qr": "lm", "type": "date", "past": true },
+        { "id": "lmp_sure", "qr": "ls", "type": "choice", "options": ["sure", "unsure"], "show_if": { "lmp": "*" } },
+        { "id": "edd_us", "qr": "e", "type": "date" },
+        { "id": "weeks_info", "type": "computed" },
+        { "id": "had_us", "qr": "u", "type": "yesno" },
+        { "id": "first_preg", "qr": "f", "type": "yesno" }
+      ]
+    },
+    {
+      "id": "previous",
+      "show_if": { "first_preg": false },
+      "fields": [
+        { "id": "births_vaginal", "qr": "bv", "type": "number", "min": 0, "maxn": 20 },
+        { "id": "births_cs", "qr": "bc", "type": "number", "min": 0, "maxn": 10 },
+        { "id": "losses", "qr": "lo", "type": "number", "min": 0, "maxn": 20, "why": true },
+        { "id": "prev_problems", "qr": "pp", "type": "multichoice", "options": ["htn", "gdm", "preterm", "pph", "nicu", "other", "none"] },
+        { "id": "prev_notes", "qr": "pn", "type": "textarea", "max": 200 }
+      ]
+    },
+    {
+      "id": "health",
+      "fields": [
+        { "id": "conditions", "qr": "h", "type": "multichoice", "options": ["htn", "diabetes", "thyroid", "asthma", "heart", "seizures", "hepb", "hiv", "mental", "other", "none"], "why": true },
+        { "id": "uterine_surgery", "qr": "us", "type": "yesno", "highlight": true, "why": true },
+        { "id": "uterine_notes", "qr": "un", "type": "text", "max": 100, "show_if": { "uterine_surgery": true } },
+        { "id": "other_surgery", "qr": "os", "type": "text", "max": 100 }
+      ]
+    },
+    {
+      "id": "meds",
+      "fields": [
+        { "id": "takes_meds", "qr": "m", "type": "yesno" },
+        { "id": "meds_list", "qr": "ml", "type": "textarea", "max": 200, "show_if": { "takes_meds": true } },
+        { "id": "vitamins", "qr": "v", "type": "choice", "options": ["prenatal", "folic", "none"] },
+        { "id": "has_allergies", "qr": "al", "type": "yesno" },
+        { "id": "allergies_list", "qr": "aw", "type": "text", "max": 100, "show_if": { "has_allergies": true } }
+      ]
+    },
+    {
+      "id": "other",
+      "fields": [
+        { "id": "anything_else", "qr": "x", "type": "textarea", "max": 300 }
+      ]
+    }
+  ]
+}

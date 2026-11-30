@@ -1,0 +1,148 @@
+{
+  "_help": "English labels for the pre-visit form. 'label' is what the patient sees. 'summary' is the short English label staff see on the summary (English file only). Translations copy this file as intake.<lang>.json and translate label, hint, why and options; they never change 'summary'.",
+  "ui": {
+    "title": "Your form before the visit",
+    "intro": "Fill this in before your visit. It stays on this phone. You show it to the clinic staff. Skip anything you don't want to answer.",
+    "saved": "Saved on this phone",
+    "next": "Next",
+    "prev": "Back",
+    "skip": "Skip this part",
+    "step": "Part {n} of {total}",
+    "done": "See my summary",
+    "yes": "Yes",
+    "no": "No",
+    "clear_answer": "Clear answer",
+    "why_title": "Why we ask",
+    "written_in": "written in {lang}",
+    "loading": "Loading…",
+    "no_js": "This form needs JavaScript. You can also tell the clinic staff your answers at the visit.",
+    "too_long": "Too long",
+    "weeks_from_lmp": "You are about {w} weeks and {d} days pregnant. Estimated due date: {edd}.",
+    "weeks_from_us": "From your ultrasound due date, you are about {w} weeks and {d} days pregnant.",
+    "weeks_estimate": "This is an estimate. An ultrasound may change it.",
+    "weeks_none": "Enter the first day of your last period, or your due date, to see how many weeks pregnant you are."
+  },
+  "summary_ui": {
+    "title": "Patient summary",
+    "subtitle": "Show this to the clinic staff.",
+    "header_note": "Prepared by patient — not verified",
+    "footer_note": "Patient-entered information. Generated on this phone on {date}.",
+    "not_answered": "Not answered",
+    "show_unanswered": "Show questions not answered ({n})",
+    "empty": "You have not filled in the form yet.",
+    "go_form": "Fill in the form",
+    "edit": "Change my answers",
+    "show_staff": "Show to staff",
+    "exit_staff": "Close",
+    "print": "Print or save as PDF",
+    "show_qr": "Show QR code",
+    "hide_qr": "Hide QR code",
+    "qr_hint": "Staff scan this code. It hides by itself after 2 minutes.",
+    "qr_too_long": "Your answers are too long for one QR code. Show the screen or print it instead.",
+    "clear": "Delete my form from this phone",
+    "clear_confirm": "Delete your form answers from this phone?",
+    "cleared": "Your form was deleted from this phone.",
+    "language_used": "Form filled in",
+    "weeks_today": "Weeks pregnant today (estimate)",
+    "edd_calc": "Estimated due date (from last period)",
+    "keep_safe": "Give the printout to the staff. Don't leave it anywhere."
+  },
+  "sections": {
+    "contact": { "label": "About you", "summary": "Contact" },
+    "pregnancy": { "label": "This pregnancy", "summary": "This pregnancy" },
+    "previous": { "label": "Past pregnancies", "summary": "Previous pregnancies" },
+    "health": { "label": "Your health", "summary": "Health & surgeries" },
+    "meds": { "label": "Medicines and allergies", "summary": "Medicines & allergies" },
+    "other": { "label": "Anything else", "summary": "Other" }
+  },
+  "fields": {
+    "name": { "label": "Your full name", "summary": "Name" },
+    "dob": { "label": "Your date of birth", "summary": "Date of birth" },
+    "phone": { "label": "Your phone number", "hint": "So the clinic and the midwife practice can call you.", "summary": "Phone" },
+    "address": { "label": "Your address in Toronto", "summary": "Address" },
+    "interpreter": { "label": "Do you need an interpreter?", "summary": "Needs interpreter" },
+    "interp_lang": { "label": "Which language?", "summary": "Interpreter language" },
+    "coverage": {
+      "label": "Do you have any health coverage?",
+      "summary": "Health coverage",
+      "why": "Some people have coverage that pays for part of their care. It is OK if you have none. REACH cares for people without OHIP.",
+      "options": {
+        "none": { "label": "No coverage", "summary": "None" },
+        "ifhp": { "label": "IFHP (refugee claimant coverage)", "summary": "IFHP" },
+        "private": { "label": "Private or travel insurance", "summary": "Private/travel insurance" },
+        "unsure": { "label": "I'm not sure", "summary": "Unsure" }
+      }
+    },
+    "lmp": { "label": "First day of your last period", "hint": "If you don't know, skip it.", "summary": "First day of last period (LMP)" },
+    "lmp_sure": {
+      "label": "Are you sure of this date?",
+      "summary": "LMP certainty",
+      "options": { "sure": { "label": "Yes, I'm sure", "summary": "Sure" }, "unsure": { "label": "Not sure", "summary": "Not sure" } }
+    },
+    "edd_us": { "label": "Due date from an ultrasound, if you had one", "summary": "Due date by ultrasound" },
+    "weeks_info": { "label": "" },
+    "had_us": { "label": "Have you had an ultrasound in this pregnancy?", "summary": "Ultrasound this pregnancy" },
+    "first_preg": { "label": "Is this your first pregnancy?", "summary": "First pregnancy" },
+    "births_vaginal": { "label": "How many babies have you had by vaginal birth?", "summary": "Vaginal births" },
+    "births_cs": { "label": "How many babies have you had by C-section (caesarean)?", "summary": "C-sections" },
+    "losses": {
+      "label": "How many pregnancies ended before birth (miscarriage or other)?",
+      "summary": "Pregnancies ended before birth",
+      "why": "This helps the midwife plan your care. You can skip it."
+    },
+    "prev_problems": {
+      "label": "Did you have any of these in a past pregnancy or birth?",
+      "summary": "Previous complications",
+      "options": {
+        "htn": { "label": "High blood pressure", "summary": "Hypertension / preeclampsia" },
+        "gdm": { "label": "Diabetes in pregnancy", "summary": "Gestational diabetes" },
+        "preterm": { "label": "Baby born early (before 37 weeks)", "summary": "Preterm birth" },
+        "pph": { "label": "Heavy bleeding after birth", "summary": "Postpartum haemorrhage" },
+        "nicu": { "label": "Baby needed special care after birth", "summary": "Baby needed NICU/special care" },
+        "other": { "label": "Something else", "summary": "Other (see notes)" },
+        "none": { "label": "None of these", "summary": "None" }
+      }
+    },
+    "prev_notes": { "label": "Anything else about past pregnancies?", "summary": "Notes on previous pregnancies" },
+    "conditions": {
+      "label": "Do you have any of these health problems?",
+      "summary": "Medical conditions",
+      "why": "Some health problems need extra care in pregnancy. Your answers stay on this phone until you show them.",
+      "options": {
+        "htn": { "label": "High blood pressure", "summary": "Hypertension" },
+        "diabetes": { "label": "Diabetes", "summary": "Diabetes" },
+        "thyroid": { "label": "Thyroid problem", "summary": "Thyroid disease" },
+        "asthma": { "label": "Asthma", "summary": "Asthma" },
+        "heart": { "label": "Heart problem", "summary": "Heart disease" },
+        "seizures": { "label": "Seizures (epilepsy)", "summary": "Epilepsy / seizures" },
+        "hepb": { "label": "Hepatitis B", "summary": "Hepatitis B" },
+        "hiv": { "label": "HIV", "summary": "HIV" },
+        "mental": { "label": "Depression or anxiety", "summary": "Depression / anxiety" },
+        "other": { "label": "Something else", "summary": "Other" },
+        "none": { "label": "None of these", "summary": "None" }
+      }
+    },
+    "uterine_surgery": {
+      "label": "Have you ever had surgery on your uterus (womb), other than a C-section?",
+      "hint": "For example: removal of fibroids.",
+      "summary": "Uterine surgery (non-C-section)",
+      "why": "Surgery on the uterus can change how your baby should be born. It is important for your care."
+    },
+    "uterine_notes": { "label": "What surgery, and when?", "summary": "Uterine surgery details" },
+    "other_surgery": { "label": "Other surgeries you had", "summary": "Other surgeries" },
+    "takes_meds": { "label": "Do you take any medicines now?", "summary": "Takes medicines" },
+    "meds_list": { "label": "Which medicines?", "hint": "You can also bring the boxes or bottles.", "summary": "Medicines" },
+    "vitamins": {
+      "label": "Do you take vitamins for pregnancy?",
+      "summary": "Vitamins",
+      "options": {
+        "prenatal": { "label": "Yes, prenatal vitamins", "summary": "Prenatal vitamin" },
+        "folic": { "label": "Only folic acid", "summary": "Folic acid only" },
+        "none": { "label": "No", "summary": "None" }
+      }
+    },
+    "has_allergies": { "label": "Are you allergic to any medicine?", "summary": "Medicine allergies" },
+    "allergies_list": { "label": "Which medicine, and what happened?", "summary": "Allergy details" },
+    "anything_else": { "label": "Anything else you want the midwife to know?", "summary": "Patient notes" }
+  }
+}

@@ -150,6 +150,102 @@ try {
     });
   }
 
+  if (mode === 'preview') {
+    await step('Home: form button on top, two squares, About in the footer', async () => {
+      await page.goto(`${BASE}en/`);
+      assert.ok(await page.locator('a.form-cta').isVisible());
+      assert.equal(await page.locator('.squares .square').count(), 2);
+      assert.ok(await page.getByRole('link', { name: /What to expect on your visit/ }).isVisible());
+      assert.ok(await page.getByRole('link', { name: /How to reach us/ }).isVisible());
+      assert.ok(await page.locator('.foot').getByRole('link', { name: 'About this app' }).isVisible());
+      await page.goto(`${BASE}en/path/`);
+      assert.ok((await page.locator('.flow > ol > li').count()) >= 6);
+      await page.screenshot({ path: `${shots}/${mode}-14-flow.png`, fullPage: true });
+    });
+
+    await step('Checklist: ticks are saved on the phone', async () => {
+      await page.goto(`${BASE}en/prepare/checklist/`);
+      const boxes = page.locator('.task-list-item input[type=checkbox]');
+      assert.ok((await boxes.count()) > 5);
+      await page.locator('.task-list-item label').first().click();
+      await page.reload();
+      assert.equal(await boxes.first().isChecked(), true);
+      assert.match(await page.locator('[data-check-count]').innerText(), /^1 of \d+ ready/);
+      await page.screenshot({ path: `${shots}/${mode}-08-checklist.png`, fullPage: true });
+    });
+
+    await step('Form: answers autosave and survive a reload', async () => {
+      await page.goto(`${BASE}en/prepare/form/`);
+      await page.getByLabel('Your full name').fill('Ana Test');
+      await page.getByRole('group', { name: /need an interpreter/ }).getByLabel('Yes').check();
+      await page.getByLabel('Which language?').fill('Portuguese');
+      await page.getByText('Saved on this phone').waitFor();
+      await page.screenshot({ path: `${shots}/${mode}-09-form.png`, fullPage: true });
+      await page.reload();
+      assert.equal(await page.getByLabel('Your full name').inputValue(), 'Ana Test');
+      await page.getByRole('button', { name: /Next/ }).click();
+      // Pregnancy: last period 10 weeks ago → weeks shown.
+      const lmp = new Date(Date.now() - 70 * 864e5).toISOString().slice(0, 10);
+      await page.getByLabel('First day of your last period').fill(lmp);
+      await page.getByText(/You are about 10 weeks and 0 days pregnant/).waitFor();
+      await page.getByRole('group', { name: /first pregnancy/ }).getByLabel('No').check();
+      await page.getByRole('button', { name: /Next/ }).click();
+      await page.getByLabel(/by C-section/).fill('1');
+      await page.getByRole('button', { name: /Next/ }).click();
+      await page.getByRole('group', { name: /surgery on your uterus/ }).getByLabel('Yes').check();
+      await page.getByText('Saved on this phone').waitFor();
+    });
+
+    let qrUrl;
+    await step('Summary is in English, with Show to staff and a QR code', async () => {
+      await page.goto(`${BASE}en/prepare/summary/`);
+      const sum = page.locator('section.summary');
+      await sum.waitFor();
+      const text = await sum.innerText();
+      assert.match(text, /Ana Test/);
+      assert.match(text, /Interpreter language\s+Portuguese/);
+      assert.match(text, /C-sections\s+1/);
+      assert.match(text, /10w 0d/);
+      assert.ok(await page.locator('.row-alert', { hasText: 'Uterine surgery' }).isVisible());
+      await page.screenshot({ path: `${shots}/${mode}-10-summary.png`, fullPage: true });
+      await page.getByRole('button', { name: 'Show QR code' }).click();
+      await page.locator('.qr svg').waitFor();
+      qrUrl = await page.locator('.qr').getAttribute('data-url');
+      assert.ok(qrUrl.length < 1200, `QR URL too long: ${qrUrl.length}`);
+      assert.match(qrUrl, /\/staff\/scan\/#v1\./);
+      await page.screenshot({ path: `${shots}/${mode}-11-qr.png` });
+      await page.getByRole('button', { name: 'Show to staff' }).click();
+      await page.locator('.help-bar').waitFor({ state: 'hidden' });
+      await page.screenshot({ path: `${shots}/${mode}-12-staff-mode.png` });
+      await page.getByRole('button', { name: /Close/ }).click();
+    });
+
+    await step('Staff decoder shows the same summary and clears the code from the URL', async () => {
+      const staff = await ctx.newPage();
+      // The QR points at the public site; open the same path on the test server.
+      await staff.goto(BASE + qrUrl.slice(qrUrl.indexOf('staff/scan/')));
+      await staff.locator('section.summary').waitFor();
+      assert.match(await staff.locator('section.summary').innerText(), /Ana Test/);
+      assert.equal(new URL(staff.url()).hash, '', 'fragment must be cleared');
+      await staff.screenshot({ path: `${shots}/${mode}-13-staff-scan.png`, fullPage: true });
+      await staff.close();
+    });
+
+    await step('Delete my form', async () => {
+      await page.goto(`${BASE}en/prepare/summary/`);
+      page.once('dialog', (d) => d.accept());
+      await page.getByRole('button', { name: 'Delete my form from this phone' }).click();
+      await page.getByText('You have not filled in the form yet.').waitFor();
+    });
+  } else {
+    await step('Draft form is not on the public site', async () => {
+      const r = await page.goto(`${BASE}en/prepare/form/`);
+      assert.equal(r.status(), 404);
+      const s = await page.goto(`${BASE}staff/scan/`);
+      assert.equal(s.status(), 404);
+    });
+  }
+
   await step('Share page shows a QR code that opens the app', async () => {
     await page.goto(`${BASE}en/share/`);
     assert.ok(await page.locator('.share-qr svg').isVisible());

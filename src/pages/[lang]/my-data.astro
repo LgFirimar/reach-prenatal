@@ -17,10 +17,21 @@ const ui = uiStrings(lang.slug);
     <span><strong>{ui.compact_menu}</strong><br />{ui.compact_menu_hint}</span>
   </label>
 
+  <fieldset class="field">
+    <legend>{ui.keep_data}</legend>
+    <p class="hint">{ui.keep_data_hint}</p>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="keep" value="30" /> <span>{ui.keep_30}</span></label>
+      <label class="opt"><input type="radio" name="keep" value="90" /> <span>{ui.keep_90}</span></label>
+      <label class="opt"><input type="radio" name="keep" value="never" /> <span>{ui.keep_never}</span></label>
+    </div>
+  </fieldset>
+
   <p><button type="button" class="btn btn-danger" id="clear" data-confirm={ui.clear_confirm}>{ui.clear_all}</button></p>
   <p id="cleared" role="status" hidden>{ui.clear_done}</p>
 
   <script>
+    import { KEEP_KEY, DEFAULT_KEEP_DAYS, autoDelete } from '../../lib/store.js';
     const compact = document.getElementById('compact') as HTMLInputElement;
     try {
       compact.checked = localStorage.getItem('ui.compact') === '1';
@@ -28,6 +39,19 @@ const ui = uiStrings(lang.slug);
         try { compact.checked ? localStorage.setItem('ui.compact', '1') : localStorage.removeItem('ui.compact'); } catch {}
       });
     } catch {}
+
+    // Auto-delete for the form (default 90 days after the last change).
+    const keeps = document.querySelectorAll<HTMLInputElement>('input[name=keep]');
+    const setKeepUI = () => {
+      let v = String(DEFAULT_KEEP_DAYS);
+      try { v = localStorage.getItem(KEEP_KEY) ?? v; } catch {}
+      keeps.forEach((k) => (k.checked = k.value === v));
+    };
+    setKeepUI();
+    keeps.forEach((k) => k.addEventListener('change', () => {
+      try { localStorage.setItem(KEEP_KEY, k.value); } catch {}
+      autoDelete();
+    }));
 
     const btn = document.getElementById('clear') as HTMLButtonElement;
     btn.addEventListener('click', async () => {
@@ -40,6 +64,7 @@ const ui = uiStrings(lang.slug);
         await Promise.all(dbs.map((d) => d.name && new Promise((r) => { const q = indexedDB.deleteDatabase(d.name!); q.onsuccess = q.onerror = q.onblocked = r; })));
       } catch {}
       compact.checked = false;
+      setKeepUI();
       document.getElementById('cleared')!.hidden = false;
     });
   </script>

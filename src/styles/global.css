@@ -185,3 +185,136 @@ dialog.help::backdrop { background: rgba(0, 0, 0, 0.5); }
 .facts li { background: var(--blue-light); border-inline-start: 4px solid var(--blue); border-radius: var(--radius); padding: 10px 14px; margin: 0; }
 .more-link { display: flex; align-items: center; gap: 8px; margin-block: 24px; padding: 14px 16px; min-block-size: var(--tap);
   background: var(--mint-light); border: 2px solid var(--mint); border-radius: var(--card-radius); color: var(--blue); font-weight: 700; text-decoration: none; }
+
+/* ---------- Pre-visit form ---------- */
+.step-count { color: var(--muted); font-weight: 700; margin-block: 8px 4px; }
+.step-bar { inline-size: 100%; block-size: 8px; accent-color: var(--blue); }
+.intake h2:focus { outline: none; }
+.field { margin-block: 20px; padding: 0; border: 0; }
+.field > label, .field legend { display: block; font-weight: 700; margin-block-end: 6px; padding: 0; }
+.field-highlight { background: var(--orange-light); border-inline-start: 6px solid var(--orange); padding: 8px 12px; border-radius: var(--radius); }
+.hint { color: var(--muted); margin-block: 0 8px; font-size: 1rem; }
+.field input[type="text"], .field input[type="date"], .field input[type="number"], .field textarea {
+  inline-size: 100%; min-block-size: var(--tap); padding: 8px 12px; font: inherit; color: var(--ink);
+  border: 2px solid var(--line); border-radius: var(--radius); background: #fff;
+}
+.field input.num { inline-size: 7rem; }
+.field input:focus, .field textarea:focus { border-color: var(--blue); }
+.opts { display: grid; gap: 8px; }
+.opts-row { grid-template-columns: 1fr 1fr; }
+.opt {
+  display: flex; align-items: center; gap: 12px; min-block-size: var(--tap); padding: 8px 14px;
+  border: 2px solid var(--line); border-radius: var(--radius); background: #fff; cursor: pointer;
+}
+.opt:has(input:checked) { border-color: var(--blue); background: var(--blue-light); font-weight: 700; }
+.opt input { inline-size: 24px; block-size: 24px; flex: none; margin: 0; accent-color: var(--blue); }
+.link-btn.small { font-size: 0.95rem; min-block-size: 40px; }
+.why summary { min-block-size: var(--tap); display: flex; align-items: center; color: var(--blue); cursor: pointer; }
+.why p { margin-block-start: 0; }
+.computed { background: var(--mint-light); border-radius: var(--card-radius); padding: 4px 16px; }
+.saved-note { min-block-size: 1.5em; color: var(--green); font-weight: 700; margin-block: 8px; }
+.step-nav { display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+.step-nav .btn-primary { margin-inline-start: auto; }
+
+/* ---------- Summary ---------- */
+.summary { border: 2px solid var(--blue); border-radius: var(--card-radius); padding: 4px 16px 12px; background: #fff; }
+.summary-flag { margin: 8px 0 0; font-weight: 700; color: var(--orange); }
+.summary h2 { font-size: 1.15rem; margin-block: 18px 6px; border-block-end: 2px solid var(--mint); padding-block-end: 4px; }
+.summary-rows { margin: 0; }
+.summary-rows .row { display: grid; grid-template-columns: minmax(8rem, 40%) 1fr; gap: 4px 12px; padding-block: 6px; border-block-end: 1px solid var(--line); }
+.summary-rows dt { color: var(--muted); }
+.summary-rows dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.row-alert { background: var(--orange-light); }
+.written-in { font-weight: 400; color: var(--muted); }
+.not-answered { color: var(--muted); font-style: italic; margin-block: 4px; }
+.summary-foot { color: var(--muted); font-size: 0.9rem; margin-block-start: 16px; }
+.summary-actions { margin-block-start: 20px; }
+.action-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); }
+.qr-box { text-align: center; margin-block-end: 16px; }
+.qr { inline-size: min(100%, 340px); margin-inline: auto; padding: 8px; background: #fff; border: 3px solid var(--navy); border-radius: var(--card-radius); }
+.qr svg { display: block; inline-size: 100%; block-size: auto; }
+
+/* "Show to staff": large, high contrast, no navigation */
+body.staff-mode { font-size: 1.3rem; padding: 0; }
+body.staff-mode .top, body.staff-mode .foot, body.staff-mode .help-bar, body.staff-mode main > h1,
+body.staff-mode main > p, body.staff-mode .preview-banner { display: none; }
+body.staff-mode .summary { border-width: 4px; border-color: var(--navy); }
+body.staff-mode .summary-rows dt { color: var(--navy); }
+
+/* ---------- Checklist (What to bring) ---------- */
+.prose .contains-task-list { list-style: none; padding-inline-start: 0; }
+.prose .task-list-item { margin-block: 8px; }
+.prose .task-list-item label { display: flex; gap: 12px; align-items: flex-start; min-block-size: var(--tap); padding: 10px 14px;
+  border: 2px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.prose .task-list-item input { inline-size: 24px; block-size: 24px; flex: none; margin: 2px 0 0; accent-color: var(--green); }
+.prose .task-list-item label:has(input:checked) { background: var(--mint-light); border-color: var(--green); }
+.check-count { font-weight: 700; color: var(--green); }
+
+/* Call-to-action card (e.g. "Fill your form") */
+.cta { display: flex; flex-direction: column; gap: 8px; padding: 16px; margin-block: 16px; border-radius: var(--card-radius);
+  background: var(--mint-light); border: 2px solid var(--mint); }
+.cta .btn { align-self: flex-start; }
+
+@media print {
+  .no-print, .summary-actions, noscript { display: none !important; }
+  main { max-inline-size: none; padding: 0; }
+  main > h1 { font-size: 1.3rem; margin: 0 0 8px; }
+  body { font-size: 11pt; }
+  .summary { border: 1px solid #000; }
+  .summary h2 { font-size: 12pt; margin-block: 10px 2px; }
+  .summary-rows .row { padding-block: 2px; break-inside: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+
+/* ---------- Home: form button, two big squares, "More" list ---------- */
+.form-cta {
+  display: flex; align-items: center; gap: 14px; margin-block: 8px 20px; padding: 16px;
+  min-block-size: 88px; border-radius: var(--card-radius); background: var(--blue); color: #fff; text-decoration: none;
+  box-shadow: 0 2px 0 var(--blue-deep);
+}
+.form-cta strong { font-size: 1.2rem; }
+.form-cta-icon { font-size: 2rem; flex: none; }
+.form-cta-go { display: inline-block; margin-inline-start: auto; font-size: 2rem; flex: none; }
+[dir="rtl"] .form-cta-go { transform: scaleX(-1); }
+
+.squares { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.square {
+  display: flex; flex-direction: column; justify-content: center; gap: 8px; flex: 1; min-block-size: 11rem; padding: 16px;
+  border-radius: var(--card-radius); background: var(--blue-light); color: var(--ink); text-decoration: none;
+  border: 2px solid var(--blue-soft); border-block-end: 6px solid var(--mint);
+}
+.squares li { display: flex; }
+.square strong { color: var(--blue); font-size: 1.2rem; line-height: 1.25; }
+.square-icon { font-size: 2.2rem; }
+.square-hint { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+@media (max-width: 340px) { .squares { grid-template-columns: 1fr; } }
+
+.more-title { font-size: 1.1rem; margin-block: 28px 8px; }
+.more-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 8px; }
+.more-list a {
+  display: flex; align-items: center; gap: 10px; min-block-size: var(--tap); padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; font-weight: 700;
+}
+
+/* ---------- Flowchart (:::flow) ---------- */
+.flow > ol { list-style: none; padding: 0; margin: 16px 0; counter-reset: step; }
+.flow > ol > li {
+  position: relative; counter-increment: step; margin: 0 0 28px; padding: 12px 16px 12px 16px;
+  padding-inline-start: 60px; background: var(--blue-light); border: 2px solid var(--blue-soft); border-radius: var(--card-radius);
+}
+.flow > ol > li > p { margin: 4px 0; }
+.flow > ol > li::before {
+  content: counter(step); position: absolute; inset-inline-start: 12px; inset-block-start: 12px;
+  inline-size: 34px; block-size: 34px; border-radius: 50%; background: var(--blue); color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+/* Arrow to the next step */
+.flow > ol > li:not(:last-child)::after {
+  content: "▼"; position: absolute; inset-inline-start: 18px; inset-block-start: calc(100% + 2px);
+  inline-size: 22px; text-align: center; color: var(--blue); font-size: 1.1rem; line-height: 24px;
+}
+.flow > ol > li a { font-weight: 700; }
+/* Step title on its own line; the "read more" link on its own line. */
+.flow > ol > li > p > strong:first-child { display: block; color: var(--blue); font-size: 1.1rem; margin-block-end: 2px; }
+.flow > ol > li > p > a:last-child { display: table; margin-block-start: 6px; }
+.flow > ol > li:last-child { background: var(--mint-light); border-color: var(--mint); }

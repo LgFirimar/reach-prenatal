@@ -1,0 +1,20 @@
+---
+// /staff/scan/ — staff-only: opened by scanning a patient's QR code with any phone camera.
+// The patient data is in the URL fragment (#v1.…), which the browser never sends to the server.
+// Decoding happens on this device; nothing is stored, and the fragment is cleared at once.
+import Base from '../../layouts/Base.astro';
+import Summary from '../../islands/Summary.jsx';
+import { formEnabled, intakeSchema, intakeLabels, languageBySlug, SOURCE_LANG } from '../../lib/site.mjs';
+
+export function getStaticPaths() {
+  // A dynamic route, so the page is left out of production while the form is a draft.
+  return formEnabled() ? [{ params: { page: 'scan' } }] : [];
+}
+const en = intakeLabels(SOURCE_LANG);
+---
+<Base lang={languageBySlug(SOURCE_LANG)} title="Staff" noHelp noindex>
+  <h1>Patient pre-visit summary</h1>
+  <p class="no-print note">For REACH clinic staff. Patient-entered, not verified. Confirm details with the patient.</p>
+  <noscript><p class="banner banner-warn">This page needs JavaScript to read the code.</p></noscript>
+  <Summary client:load schema={intakeSchema()} en={en} mode="staff" />
+</Base>

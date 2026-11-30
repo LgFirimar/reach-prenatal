@@ -7,6 +7,7 @@
     "dev:preview": "REACH_MODE=preview astro dev",
     "build": "astro build",
     "build:preview": "REACH_MODE=preview astro build",
+    "build:preview-site": "REACH_MODE=preview SITE_BASE=/reach-prenatal/preview/ OUT_DIR=dist/preview astro build",
     "check:content": "node scripts/check-content.mjs",
     "check:budget": "node scripts/check-budget.mjs",
     "test": "node --test tests/*.test.mjs",
@@ -22,6 +23,7 @@
     "@vite-pwa/astro": "^2.0.4",
     "astro": "^7.4.13",
     "preact": "^11.2.0",
+    "qrcode-generator": "^1.4.4",
     "remark-directive": "^4.0.0",
     "unist-util-visit": "^5.2.0",
     "yaml": "^2.9.1"

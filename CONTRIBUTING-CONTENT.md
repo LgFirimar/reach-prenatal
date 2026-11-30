@@ -80,4 +80,16 @@ phone: { value: "416-000-0000", verified: true, tel: true, confirmed_by: "RM Y",
 ## The preview site and the public site
 
 - **Public site:** only reviewed pages, only confirmed facts, only `live` languages.
-- **Preview:** everything, with drafts and TODO-VERIFY items highlighted. Each pull request's checks attach a "reports" file with the full TODO list and screenshots.
+- **Preview:** https://lgfirimar.github.io/reach-prenatal/preview/ (updates with the public site, on every merge to main). Everything, with drafts and TODO-VERIFY items highlighted. Each pull request's checks attach a "reports" file with the full TODO list and screenshots.
+
+## The pre-visit form
+
+- Questions: `content/forms/intake.schema.json`. Words: `content/forms/intake.en.json` (and `intake.<lang>.json` for translations).
+- `label` is what the patient reads. `summary` is the short English text staff see. Translators change `label`, `hint`, `why` and option `label`s, never `summary`.
+- Each question has a short `qr` key. **Never change or reuse one**: old QR codes would be read wrongly. To remove a question, delete it and leave its key unused.
+- **Never add questions about home safety, violence or immigration status.** A test fails if you try.
+- `"status": "draft"` keeps the form (and the staff QR page) off the public site. Set `"live"` when the clinic has confirmed the questions.
+
+## What to bring (checklist)
+
+`content/pages/en/prepare/checklist.md`. Write items as `- [ ] text`. The page has `checklist: true`, so patients can tick items; ticks stay on their phone.
