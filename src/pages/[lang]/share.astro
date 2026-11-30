@@ -1,0 +1,25 @@
+---
+// Shows a QR code that opens the app, so staff or a friend can share it from their phone.
+import QRCode from 'qrcode';
+import Base from '../../layouts/Base.astro';
+import { enabledLanguages, uiStrings } from '../../lib/site.mjs';
+
+export function getStaticPaths() {
+  return enabledLanguages().map((lang) => ({ params: { lang: lang.slug }, props: { lang } }));
+}
+const { lang } = Astro.props;
+const ui = uiStrings(lang.slug);
+const appUrl = new URL(import.meta.env.BASE_URL, Astro.site).href;
+const svg = await QRCode.toString(appUrl, { type: 'svg', errorCorrectionLevel: 'H', margin: 2, color: { dark: '#112639', light: '#ffffff' } });
+---
+<Base lang={lang} title={ui.share_title}>
+  <h1>{ui.share_title}</h1>
+  <p>{ui.share_hint}</p>
+  <div class="share-qr" role="img" aria-label={appUrl} set:html={svg} />
+  <p class="share-url" dir="ltr">{appUrl}</p>
+</Base>
+<style>
+  .share-qr { inline-size: min(100%, 320px); margin: 16px auto; padding: 8px; border: 3px solid var(--blue); border-radius: var(--card-radius); background: #fff; }
+  .share-qr :global(svg) { display: block; inline-size: 100%; block-size: auto; }
+  .share-url { text-align: center; color: var(--muted); word-break: break-all; }
+</style>

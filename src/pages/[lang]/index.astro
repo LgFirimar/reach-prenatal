@@ -29,6 +29,7 @@ const contentTiles = tiles.filter((t) => t.slug !== 'about').length;
       <li><a class="tile" href={`${base}${lang.slug}/${t.slug}/`}><span class="tile-icon" aria-hidden="true">{t.icon}</span>{t.label}</a></li>
     ))}
     <li><a class="tile" href={`${base}${lang.slug}/my-data/`}><span class="tile-icon" aria-hidden="true">🔒</span>{ui.tile_my_data}</a></li>
+    <li><a class="tile" href={`${base}${lang.slug}/share/`}><span class="tile-icon" aria-hidden="true">📲</span>{ui.tile_share}</a></li>
   </ul>
   {contentTiles < 3 && <p class="note">{ui.coming_soon}</p>}
 </Base>

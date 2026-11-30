@@ -1,10 +1,26 @@
 # REACH clinic facts. Each value needs verified: true before it shows on the public site.
 # While verified is false, the public site shows "Ask clinic staff" instead of the value.
-# When you confirm a value: set verified: true and fill confirmed_by / confirmed_on.
-name: { value: "REACH clinic, Access Alliance", verified: false }
-address: { value: "", verified: false, note: "Street address, entrance, floor" }
+# When you confirm a value: set verified: true and fill source / confirmed_on.
+#
+# Values with source "reachmidwives.ca" were copied from https://www.reachmidwives.ca/services
+# and /contact on 2026-11-30, at the clinic team's request.
+
+name: { value: "Non-Insured Clinic, Access Alliance (Access Point on Jane)", verified: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }
+address: { value: "761 Jane Street, 2nd floor, Toronto", verified: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }
+map_url: { value: "https://www.google.com/maps/search/?api=1&query=761+Jane+Street+Toronto+ON", verified: true, source: "address above" }
 ttc: { value: "", verified: false, note: "Nearest subway/bus stops" }
-phone: { value: "", verified: false, tel: true }
-days_hours: { value: "", verified: false, note: "Clinic days and hours" }
-booking: { value: "Call on Monday mornings to book an appointment.", verified: false }
+phone: { value: "416-760-8677", verified: true, tel: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }
+days_hours: { value: "", verified: false, note: "Clinic days and hours (see accessalliance.ca locations and hours page)" }
+booking: { value: "No referral needed. Call 416-760-8677 and ask for an appointment with a midwife.", verified: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }
+eligibility: { value: "You must live in Toronto.", verified: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }
+cost: { value: "Free for eligible clients.", verified: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }
 interpreter: { value: "Phone interpreters are used. Visits with an interpreter take longer.", verified: false }
+eligibility_url: { value: "https://accessalliance.ca/programs-services/primary-health-care-services/non-insured-clinic/", verified: true, source: "reachmidwives.ca/services" }
+hours_url: { value: "https://accessalliance.ca/contact-us/locations-and-hours/", verified: true, source: "reachmidwives.ca/services" }
+
+# REACH Midwives office (appointments are usually NOT here; see reachmidwives.ca/contact)
+email: { value: "info@reachmidwives.ca", verified: true, source: "reachmidwives.ca/contact", confirmed_on: 2026-11-30 }
+office_address: { value: "1275 Finch Avenue West, Suite 807, Toronto, ON M3J 0L5", verified: true, source: "reachmidwives.ca/contact", confirmed_on: 2026-11-30 }
+
+# Contraception after birth (IUD/IUS within 8 weeks), priority populations
+iud_location: { value: "Toronto Birth Centre, 525 Dundas St E", verified: true, source: "reachmidwives.ca/services", confirmed_on: 2026-11-30 }

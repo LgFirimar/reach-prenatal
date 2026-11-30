@@ -140,6 +140,7 @@ try {
   } else {
     await step('No TODO-VERIFY values or drafts leak into production', async () => {
       await page.goto(`${BASE}en/clinic/`);
+      await page.screenshot({ path: `${shots}/${mode}-05-clinic.png`, fullPage: true });
       assert.equal(await page.locator('mark.todo').count(), 0);
       assert.ok((await page.locator('.ask-staff').count()) > 0);
       const r = await page.goto(`${BASE}en/path/`);
@@ -148,6 +149,12 @@ try {
       assert.equal(ar.status(), 404, 'draft language must not exist in production');
     });
   }
+
+  await step('Share page shows a QR code that opens the app', async () => {
+    await page.goto(`${BASE}en/share/`);
+    assert.ok(await page.locator('.share-qr svg').isVisible());
+    await page.screenshot({ path: `${shots}/${mode}-07-share.png` });
+  });
 
   await step('works offline after first visit', async () => {
     await page.goto(`${BASE}en/`);

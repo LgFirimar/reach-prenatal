@@ -1,5 +1,5 @@
 {
-  "site_name": "REACH Pregnancy",
+  "site_name": "REACH Midwives",
   "choose_language": "Choose your language",
   "home": "Home",
   "language": "Language",
@@ -46,5 +46,12 @@
   "compact_menu": "Simple help menu",
   "compact_menu_hint": "Shows only Medical help in the Help now menu.",
   "saved": "Saved",
-  "offline_ready": "This app now works without internet."
+  "offline_ready": "This app now works without internet.",
+  "more_on_site": "More information: reachmidwives.ca",
+  "more_on_site_short": "Read more on reachmidwives.ca",
+  "call_clinic": "Call to book",
+  "directions": "Directions",
+  "share_title": "Share this app",
+  "share_hint": "Scan this code with a phone camera to open the app.",
+  "tile_share": "Share this app"
 }

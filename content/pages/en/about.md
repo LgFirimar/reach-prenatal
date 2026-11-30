@@ -1,13 +1,15 @@
 ---
 title: About this app
 order: 90
-version: 1
+version: 2
 clinical: false
 needs_clinical_review: false
 ---
 
-This app helps people who come to the REACH prenatal clinic at Access Alliance in Toronto.
-It explains the steps of your care, what is free, and what to do in an emergency.
+This app is for clients of **REACH Midwives** (Reproductive Equity Access and Community Health).
+REACH cares for pregnant people without health insurance in Toronto, at the Non-Insured Clinic of Access Alliance.
+
+The app is short and practical. For more, see :data[app.website].
 
 ## Your privacy
 

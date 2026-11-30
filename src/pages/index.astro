@@ -6,6 +6,7 @@ const langs = enabledLanguages();
 const base = import.meta.env.BASE_URL;
 ---
 <Base lang={languageBySlug('en')} noHelp>
+  <img class="lang-logo" src={`${base}logo-full.png`} alt="REACH Midwives: Reproductive Equity Access and Community Health" width="180" height="192" />
   <h1 class="sr-only">Choose your language</h1>
   <ul class="lang-list" role="list">
     {langs.map((l) => (

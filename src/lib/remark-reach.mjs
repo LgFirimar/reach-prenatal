@@ -61,6 +61,11 @@ export default function remarkReach() {
           if (preview && entry.tel && entry.value) node.data.hProperties.dataTel = telHref(entry);
         } else if (entry.tel) {
           hast(node, 'a', { href: telHref(entry), className: ['tel'], dir: 'ltr' }, [text(entry.value)]);
+        } else if (/^https?:\/\//.test(entry.value)) {
+          // :data[clinic.map_url]{text="Directions"}
+          hast(node, 'a', { href: entry.value, rel: 'noopener' }, [text(node.attributes?.text || entry.value)]);
+        } else if (/^[^@\s]+@[^@\s]+$/.test(entry.value)) {
+          hast(node, 'a', { href: 'mailto:' + entry.value, dir: 'ltr' }, [text(entry.value)]);
         } else {
           hast(node, 'span', {}, [text(entry.value)]);
         }
