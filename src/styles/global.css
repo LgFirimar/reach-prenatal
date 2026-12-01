@@ -307,6 +307,18 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
   border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; font-weight: 700;
 }
 
+/* ---------- Link cards (:::cards) ---------- */
+.cards > ul { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+.cards > ul > li { margin: 0; }
+.cards > ul > li > a, .cards > ul > li > p > a {
+  display: flex; align-items: center; gap: 12px; min-block-size: 64px; padding: 12px 14px;
+  border-radius: var(--card-radius); background: var(--blue-light); border: 2px solid var(--blue-soft);
+  border-block-end: 4px solid var(--mint); color: var(--blue); font-weight: 700; font-size: 1.1rem; text-decoration: none;
+}
+.cards a .icon-inline { inline-size: 40px; block-size: 40px; margin: 0; vertical-align: middle; }
+.cards a::after { content: "›"; margin-inline-start: auto; font-size: 1.6rem; line-height: 1; }
+[dir="rtl"] .cards a::after { content: "‹"; }
+
 /* ---------- Flowchart (:::flow) ---------- */
 .flow > ol { list-style: none; padding: 0; margin: 16px 0; counter-reset: step; }
 .flow > ol > li {

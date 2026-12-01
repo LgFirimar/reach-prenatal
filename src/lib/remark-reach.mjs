@@ -1,4 +1,4 @@
-// Remark plugin for the content directives (also :::box{tone} and :::flow, see below):
+// Remark plugin for the content directives (also :::box{tone}, :::flow and :::cards, see below):
 //
 //   :todo[proposed text]   a fact not yet confirmed with the clinic
 //   :data[clinic.phone]    a value from content/data/*.yaml
@@ -53,6 +53,11 @@ export default function remarkReach() {
       if (node.name === 'flow' && node.type === 'containerDirective') {
         // :::flow  1. step  2. step ... ::: → vertical flowchart (numbered cards joined by arrows)
         node.data = { ...(node.data ?? {}), hName: 'div', hProperties: { className: ['flow'] } };
+        return;
+      }
+      if (node.name === 'cards' && node.type === 'containerDirective') {
+        // :::cards  - [:icon[x] Title](link/)  ::: → big tappable cards, one per link
+        node.data = { ...(node.data ?? {}), hName: 'div', hProperties: { className: ['cards'] } };
         return;
       }
       const label = (node.children ?? []).map((c) => c.value ?? '').join('');
