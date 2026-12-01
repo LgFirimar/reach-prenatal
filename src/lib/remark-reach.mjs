@@ -2,11 +2,13 @@
 //
 //   :todo[proposed text]   a fact not yet confirmed with the clinic
 //   :data[clinic.phone]    a value from content/data/*.yaml
+//   :icon[phone]           an icon from the REACH set (src/lib/icons.mjs), decorative
 //
 // Preview builds show the proposed value highlighted with a TODO-VERIFY badge.
 // Production builds never show an unconfirmed value: they show "Ask clinic staff".
 import { visit } from 'unist-util-visit';
 import { buildMode, siteData, dataEntry, uiStrings } from './site.mjs';
+import { ICONS, iconSvg } from './icons.mjs';
 
 function langFromFile(file) {
   const m = String(file?.path ?? file?.history?.[0] ?? '').match(/content[\\/]pages[\\/]([^\\/]+)[\\/]/);
@@ -54,6 +56,14 @@ export default function remarkReach() {
         return;
       }
       const label = (node.children ?? []).map((c) => c.value ?? '').join('');
+      if (node.name === 'icon' && node.type === 'textDirective') {
+        const name = label.trim();
+        if (!ICONS[name]) file.fail(`Unknown icon ":icon[${name}]". Known: ${Object.keys(ICONS).join(', ')}`, node);
+        node.type = 'html';
+        node.value = iconSvg(name, { className: 'icon icon-inline' });
+        delete node.children;
+        return;
+      }
       if (node.name === 'todo') {
         renderTodo(node, label, { preview, ui });
       } else if (node.name === 'data') {

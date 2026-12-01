@@ -266,6 +266,11 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
   a { color: inherit; text-decoration: none; }
 }
 
+/* ---------- Icons (src/lib/icons.mjs) ---------- */
+.icon { inline-size: 32px; block-size: 32px; flex: none; }
+.icon-inline { inline-size: 1.5em; block-size: 1.5em; vertical-align: -0.35em; margin-inline-end: 0.3em; }
+[dir="rtl"] .form-cta-go .icon { transform: scaleX(-1); }
+
 /* ---------- Home: form button, two big squares, "More" list ---------- */
 .form-cta {
   display: flex; align-items: center; gap: 14px; margin-block: 8px 20px; padding: 16px;
@@ -273,9 +278,10 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
   box-shadow: 0 2px 0 var(--blue-deep);
 }
 .form-cta strong { font-size: 1.2rem; }
-.form-cta-icon { font-size: 2rem; flex: none; }
-.form-cta-go { display: inline-block; margin-inline-start: auto; font-size: 2rem; flex: none; }
-[dir="rtl"] .form-cta-go { transform: scaleX(-1); }
+.form-cta-icon { flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: var(--card-radius); background: #fff; }
+.form-cta-icon .icon { inline-size: 44px; block-size: 44px; }
+.form-cta-go { display: inline-flex; margin-inline-start: auto; flex: none; --icon-line: #fff; }
+.form-cta-go .icon { inline-size: 32px; block-size: 32px; }
 
 .squares { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .square {
@@ -285,7 +291,7 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
 }
 .squares li { display: flex; }
 .square strong { color: var(--blue); font-size: 1.2rem; line-height: 1.25; }
-.square-icon { font-size: 2.2rem; }
+.square-icon .icon { inline-size: 56px; block-size: 56px; }
 .square-hint { color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
 @media (max-width: 340px) { .squares { grid-template-columns: 1fr; } }
 

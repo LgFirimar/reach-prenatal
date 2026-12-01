@@ -12,7 +12,7 @@ sources: [sogc]
 **Your safety comes first, even if you are worried about cost.**
 
 :::box{tone="red"}
-## 🚨 Call 911 now
+## :icon[phone] Call 911 now
 
 - Heavy bleeding
 - Fainting or collapse
@@ -25,7 +25,7 @@ Call :data[emergency.911]
 :::
 
 :::box{tone="orange"}
-## 🏥 Go to the hospital now
+## :icon[alert] Go to the hospital now
 
 - Bleeding from the vagina
 - Fluid leaking from the vagina (your water breaks)
@@ -42,13 +42,13 @@ Call :data[emergency.911]
 :::
 
 :::box{tone="green"}
-## 🕒 Not urgent, can wait
+## :icon[clock] Not urgent, can wait
 
 - Come to REACH on a clinic day: :data[clinic.days_hours]
 - Or call Health811: :data[emergency.health811] :todo[Check that uninsured callers can use Health811]
 :::
 
-## 💬 Mental health crisis
+## :icon[heart] Mental health crisis
 
 - If you might hurt yourself, call or text :data[emergency.crisis_988] (Suicide Crisis Helpline).
 - If you are in danger now, call :data[emergency.911].

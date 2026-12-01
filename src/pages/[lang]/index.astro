@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import { enabledLanguages, uiStrings, formEnabled } from '../../lib/site.mjs';
 import { publishedSlugs } from '../../lib/pages.mjs';
 
@@ -15,27 +16,27 @@ const form = formEnabled();
 
 // Two big squares in the middle. Each appears only when its page is published in this build.
 const main = [
-  { slug: 'path', label: ui.tile_path, hint: ui.tile_path_hint, icon: '🧭' },
-  { slug: 'clinic', label: ui.tile_clinic, hint: ui.tile_clinic_hint, icon: '📍' },
+  { slug: 'path', label: ui.tile_path, hint: ui.tile_path_hint, icon: 'path' },
+  { slug: 'clinic', label: ui.tile_clinic, hint: ui.tile_clinic_hint, icon: 'pin' },
 ].filter((t) => have.has(t.slug));
 
 // Everything else, smaller, below.
 const more = [
-  { slug: 'prepare/checklist', label: ui.tile_checklist, icon: '🎒', show: have.has('prepare/checklist') },
-  { slug: 'costs', label: ui.tile_costs, icon: '💲', show: have.has('costs') },
-  { slug: 'prepare/summary', label: ui.tile_summary, icon: '🪪', show: form },
-  { slug: 'learn', label: ui.tile_learn, icon: '📖', show: have.has('learn') },
-  { slug: 'my-data', label: ui.tile_my_data, icon: '🔒', show: true },
-  { slug: 'share', label: ui.tile_share, icon: '📲', show: true },
+  { slug: 'prepare/checklist', label: ui.tile_checklist, icon: 'bag', show: have.has('prepare/checklist') },
+  { slug: 'costs', label: ui.tile_costs, icon: 'coin', show: have.has('costs') },
+  { slug: 'prepare/summary', label: ui.tile_summary, icon: 'card', show: form },
+  { slug: 'learn', label: ui.tile_learn, icon: 'book', show: have.has('learn') },
+  { slug: 'my-data', label: ui.tile_my_data, icon: 'lock', show: true },
+  { slug: 'share', label: ui.tile_share, icon: 'share', show: true },
 ].filter((t) => t.show);
 ---
 <Base lang={lang}>
   <h1 class="sr-only">{ui.site_name}</h1>
   {form && (
     <a class="form-cta" href={href('prepare/form')}>
-      <span class="form-cta-icon" aria-hidden="true">📝</span>
+      <span class="form-cta-icon"><Icon name="form" /></span>
       <span><strong>{ui.form_cta}</strong><br />{ui.form_cta_hint}</span>
-      <span class="form-cta-go" aria-hidden="true">›</span>
+      <span class="form-cta-go"><Icon name="next" /></span>
     </a>
   )}
 
@@ -43,7 +44,7 @@ const more = [
     {main.map((t) => (
       <li>
         <a class="square" href={href(t.slug)}>
-          <span class="square-icon" aria-hidden="true">{t.icon}</span>
+          <span class="square-icon"><Icon name={t.icon} /></span>
           <strong>{t.label}</strong>
           <span class="square-hint">{t.hint}</span>
         </a>
@@ -55,7 +56,7 @@ const more = [
   <h2 class="more-title">{ui.more_title}</h2>
   <ul class="more-list" role="list">
     {more.map((t) => (
-      <li><a href={href(t.slug)}><span aria-hidden="true">{t.icon}</span> {t.label}</a></li>
+      <li><a href={href(t.slug)}><Icon name={t.icon} /> {t.label}</a></li>
     ))}
   </ul>
 </Base>

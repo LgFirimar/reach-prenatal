@@ -1,0 +1,6 @@
+---
+// <Icon name="pin" />: one icon from the REACH set (src/lib/icons.mjs). Decorative: aria-hidden.
+import { iconSvg } from '../lib/icons.mjs';
+const { name, class: className = 'icon' } = Astro.props;
+---
+<Fragment set:html={iconSvg(name, { className })} />
