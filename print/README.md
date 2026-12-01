@@ -11,3 +11,9 @@ APP_URL=https://new-address/ node scripts/make-qr.mjs
 ```
 
 Old printed posters will stop working if the address changes, so choose the final address before printing many.
+
+## Canva version
+
+An editable 18 × 24 in poster is in Canva: "REACH Midwives prenatal app waiting-room poster" (https://www.canva.com/d/ixYn5A_7wR1hZQo). It uses the same wording, colours and QR as `poster.pdf`.
+
+**Always use the real QR file (`reach-app-qr.png`) in Canva.** Canva's AI design generator redraws QR codes as pictures that look right but do not scan. If you make a new design, replace its QR with `reach-app-qr.png` (in Canva: select the image → Replace), then test it with a phone camera before printing.
