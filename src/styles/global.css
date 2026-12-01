@@ -269,19 +269,24 @@ body.staff-mode .summary-rows dt { color: var(--navy); }
 /* ---------- Icons (src/lib/icons.mjs) ---------- */
 .icon { inline-size: 32px; block-size: 32px; flex: none; }
 .icon-inline { inline-size: 1.5em; block-size: 1.5em; vertical-align: -0.35em; margin-inline-end: 0.3em; }
-[dir="rtl"] .form-cta-go .icon { transform: scaleX(-1); }
 
 /* ---------- Home: form button, two big squares, "More" list ---------- */
-.form-cta {
-  display: flex; align-items: center; gap: 14px; margin-block: 8px 20px; padding: 16px;
-  min-block-size: 88px; border-radius: var(--card-radius); background: var(--blue); color: #fff; text-decoration: none;
-  box-shadow: 0 2px 0 var(--blue-deep);
+.form-cta, .about-cta {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  min-block-size: 64px; border-radius: var(--card-radius); text-decoration: none; line-height: 1.3;
 }
-.form-cta strong { font-size: 1.2rem; }
-.form-cta-icon { flex: none; display: grid; place-items: center; inline-size: 56px; block-size: 56px; border-radius: var(--card-radius); background: #fff; }
-.form-cta-icon .icon { inline-size: 44px; block-size: 44px; }
-.form-cta-go { display: inline-flex; margin-inline-start: auto; flex: none; --icon-line: #fff; }
-.form-cta-go .icon { inline-size: 32px; block-size: 32px; }
+.form-cta { margin-block: 8px 10px; background: var(--blue); color: #fff; box-shadow: 0 2px 0 var(--blue-deep); }
+.about-cta { margin-block: 0 20px; background: var(--mint-light); color: var(--ink); border: 2px solid var(--mint); }
+.cta-text { font-size: 0.9rem; }
+.cta-text strong { font-size: 1.05rem; }
+.about-cta strong { color: var(--blue); }
+.form-cta-icon { flex: none; display: grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--radius); background: #fff; }
+.form-cta-icon .icon { inline-size: 34px; block-size: 34px; }
+.about-cta > .icon { inline-size: 44px; block-size: 44px; }
+.form-cta-go, .about-cta-go { display: inline-flex; margin-inline-start: auto; flex: none; }
+.form-cta-go { --icon-line: #fff; }
+.form-cta-go .icon, .about-cta-go .icon { inline-size: 24px; block-size: 24px; }
+[dir="rtl"] .form-cta-go .icon, [dir="rtl"] .about-cta-go .icon { transform: scaleX(-1); }
 
 .squares { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .square {

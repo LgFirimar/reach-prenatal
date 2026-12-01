@@ -35,8 +35,15 @@ const more = [
   {form && (
     <a class="form-cta" href={href('prepare/form')}>
       <span class="form-cta-icon"><Icon name="form" /></span>
-      <span><strong>{ui.form_cta}</strong><br />{ui.form_cta_hint}</span>
+      <span class="cta-text"><strong>{ui.form_cta}</strong><br />{ui.form_cta_hint}</span>
       <span class="form-cta-go"><Icon name="next" /></span>
+    </a>
+  )}
+  {have.has('who-we-are') && (
+    <a class="about-cta" href={href('who-we-are')}>
+      <Icon name="heart" />
+      <span class="cta-text"><strong>{ui.about_cta}</strong><br />{ui.about_cta_hint}</span>
+      <span class="about-cta-go"><Icon name="next" /></span>
     </a>
   )}
 
